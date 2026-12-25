@@ -1,0 +1,65 @@
+---
+import '../styles/global.css';
+import type { Locale } from '../data/clinic';
+import { COPY } from '../data/clinic';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dir = locale === 'ar' ? 'rtl' : 'ltr';
+const title = COPY.meta.title[locale];
+const description = COPY.meta.description[locale];
+
+const arPath = '/';
+const enPath = '/en/';
+const selfPath = locale === 'ar' ? arPath : enPath;
+
+const arHref = Astro.site ? new URL(arPath, Astro.site).href : arPath;
+const enHref = Astro.site ? new URL(enPath, Astro.site).href : enPath;
+const canonicalHref = Astro.site ? new URL(selfPath, Astro.site).href : undefined;
+---
+
+<!doctype html>
+<html lang={locale} dir={dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f4f2ee" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/images/logo.png" />
+    {canonicalHref && <link rel="canonical" href={canonicalHref} />}
+    <link rel="alternate" hreflang="ar" href={arHref} />
+    <link rel="alternate" hreflang="en" href={enHref} />
+    <link rel="alternate" hreflang="x-default" href={arHref} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={locale === 'ar' ? 'ar_AR' : 'en_US'} />
+    <meta property="og:locale:alternate" content={locale === 'ar' ? 'en_US' : 'ar_AR'} />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div aria-hidden="true" data-bg class="bg-host">
+      <div class="bg-flip">
+        <div class="bgw">
+          <div class="bgl bgb"></div>
+          <div class="bgl bgm"></div>
+        </div>
+      </div>
+    </div>
+    <slot />
+    <script>
+      import '../scripts/interactions.ts';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,586 @@
+---
+import {
+  BOOKING_STEPS,
+  CLINIC,
+  COPY,
+  DEVICES,
+  DOCTORS,
+  FAQ_ITEMS,
+  HERO_CARDS,
+  PHARMACY_CHIPS,
+  buildWhatsAppUrl,
+  getGeneralWaMessage,
+  type Locale,
+} from '../data/clinic';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const homeHref = locale === 'ar' ? '/' : '/en/';
+const switchHref = locale === 'ar' ? '/en/' : '/';
+
+const splitWords = (text: string) => text.split(' ').filter(Boolean);
+
+const waGen = buildWhatsAppUrl(locale, COPY.generalWaRequest[locale]);
+const waPh = buildWhatsAppUrl(locale, COPY.pharmacy.waRequest[locale]);
+const waText = getGeneralWaMessage(locale);
+
+const runtimeData = {
+  openText: COPY.openStatus.open[locale],
+  closedText: COPY.openStatus.closed[locale],
+  showPrepText: COPY.devices.showPrep[locale],
+  hidePrepText: COPY.devices.hidePrep[locale],
+  showCalText: COPY.doctors.showCal[locale],
+  hideCalText: COPY.doctors.hideCal[locale],
+  days: CLINIC.daysShort.map((d) => ({ label: d[locale] })),
+  doctors: DOCTORS.map((doc) => ({
+    id: doc.id,
+    name: doc.name[locale],
+    specialty: doc.specialty[locale],
+    avatarText: doc.avatarText[locale],
+    hours: doc.hours,
+    days: doc.days,
+    bio: doc.bio[locale],
+    waUrl: buildWhatsAppUrl(
+      locale,
+      locale === 'ar'
+        ? `أود حجز موعد مع ${doc.name.ar} (${doc.specialty.ar})`
+        : `I'd like to book with ${doc.name.en} (${doc.specialty.en})`,
+    ),
+  })),
+};
+---
+
+<button class="bk fab" type="button" data-open-guide aria-haspopup="dialog" aria-controls="guide-modal">
+  <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"></path>
+  </svg>
+  <span>{COPY.floatingBook[locale]}</span>
+</button>
+
+<main>
+  <section id="v3" class="hero">
+    <div aria-hidden="true" class="hero-top-fade"></div>
+
+    <header class="tb0">
+      <div class="tbg">
+        <a class="tlg" href={`${homeHref}#v3`}>
+          <img class="tlg-logo" src="/images/logo.png" alt="" width="36" height="36" decoding="async" />
+          <span class="tlg-ar">{CLINIC.brandAr}</span>
+          <span class="hx tlg-div" aria-hidden="true"></span>
+          <span class="hx tlg-en" dir="ltr">{CLINIC.brandEn}</span>
+        </a>
+
+        <nav class="nv" aria-label={locale === 'ar' ? 'التنقل الرئيسي' : 'Primary navigation'}>
+          <a href="#devices">{COPY.nav.devices[locale]}</a>
+          <a href="#doctors">{COPY.nav.doctors[locale]}</a>
+          <a href="#pharmacy">{COPY.nav.pharmacy[locale]}</a>
+          <a href="#location">{COPY.nav.location[locale]}</a>
+        </nav>
+
+        <a
+          class="ttg"
+          href={switchHref}
+          hreflang={locale === 'ar' ? 'en' : 'ar'}
+          lang={locale === 'ar' ? 'en' : 'ar'}
+          aria-label={COPY.nav.switchLangLabel[locale]}
+        >
+          {COPY.nav.switchLang[locale]}
+        </a>
+      </div>
+    </header>
+
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="pill">
+          <svg data-open-icon aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="#2f7f87">
+            <path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"></path>
+          </svg>
+          <span>
+            <span data-open-label>{COPY.openStatus.open[locale]}</span>
+            {' · '}
+            {COPY.openStatus.suffix[locale]}
+          </span>
+        </span>
+
+        <h1 class="hero-title">
+          {COPY.hero.headingLine1[locale]}
+          <br />
+          {COPY.hero.headingLine2[locale]}
+        </h1>
+
+        <p class="hero-lead">{COPY.hero.lead[locale]}</p>
+
+        <div class="hero-actions">
+          <button class="bk" type="button" data-open-guide aria-haspopup="dialog" aria-controls="guide-modal">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="16" rx="3"></rect>
+              <path d="M3 10h18M8 3v4M16 3v4"></path>
+              <circle cx="16" cy="16" r="3"></circle>
+            </svg>
+            <span>{COPY.hero.bookBtn[locale]}</span>
+          </button>
+
+          <a class="ob ob2" href="#location">
+            <span>{COPY.hero.contactBtn[locale]}</span>
+            <svg class="dir-flip" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+        </div>
+
+        <span class="hero-meta">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="#1f5560">
+            <path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"></path>
+          </svg>
+          <span>{COPY.hero.meta1[locale]} · {COPY.hero.meta2[locale]}</span>
+        </span>
+      </div>
+
+      <div class="hero-cards">
+        {HERO_CARDS.map((card) => (
+          <a class="lg hc" href={card.href}>
+            <span class="im">
+              <img
+                src={card.image}
+                alt={card.imageAlt[locale]}
+                width="176"
+                height="152"
+                loading="eager"
+                decoding="async"
+              />
+            </span>
+            <span class="hc-body">
+              <span class="hc-tag">
+                <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="#2f7f87">
+                  <path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"></path>
+                </svg>
+                {card.tag[locale]}
+              </span>
+              <h2 class="hc-title">{card.title[locale]}</h2>
+              <span class="hc-line">{card.line[locale]}</span>
+              <span class="hc-link">
+                <span>{card.linkLabel[locale]}</span>
+                <svg class="dir-flip" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6"></path>
+                </svg>
+              </span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="devices" class="sec" aria-labelledby="devh">
+    <div class="wrap">
+      <span class="eh">{COPY.devices.eyebrow[locale]}</span>
+      <h2 id="devh" class="h2 sr">
+        {splitWords(COPY.devices.heading[locale]).map((word) => (
+          <span class="w">{word}</span>
+        ))}
+      </h2>
+      <p class="lead rv">{COPY.devices.lead[locale]}</p>
+
+      <div class="dv">
+        <div class="dt">
+          {DEVICES.map((device) => (
+            <article class="tile rv tcard" data-open="false">
+              <button
+                class="tbtn"
+                type="button"
+                data-scan-toggle={device.id}
+                aria-expanded="false"
+                aria-controls={`prep-${device.id}`}
+              >
+                <span class="tbtn-title">{device.name[locale]}</span>
+                <span class="tbtn-desc">{device.description[locale]}</span>
+                <span class="tbtn-note">{device.note[locale]}</span>
+                <span class="tbtn-hint">
+                  <span data-scan-hint>{COPY.devices.showPrep[locale]}</span>
+                  <svg class="tbtn-chev" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 9l6 6 6-6"></path>
+                  </svg>
+                </span>
+              </button>
+
+              <div id={`prep-${device.id}`} class="collapse-wrap" data-scan-panel data-open="false" aria-hidden="true">
+                <div class="collapse-inner">
+                  <ul class="prep">
+                    {device.prep.map((tip) => (
+                      <li>{tip[locale]}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <a
+                class="ob tile-cta"
+                href={buildWhatsAppUrl(locale, device.waRequest[locale])}
+                target="_blank"
+                rel="noopener"
+              >
+                {device.buttonLabel[locale]}
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="doctors" class="sec" aria-labelledby="doch">
+    <div class="wrap">
+      <div class="center-head">
+        <span class="eh rv">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="#2f7f87">
+            <path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"></path>
+          </svg>
+          {COPY.doctors.eyebrow[locale]}
+        </span>
+        <h2 id="doch" class="h2 sr sr-center">
+          {splitWords(COPY.doctors.heading[locale]).map((word) => (
+            <span class="w">{word}</span>
+          ))}
+        </h2>
+        <p class="lead rv">{COPY.doctors.lead[locale]}</p>
+      </div>
+
+      <div class="dg2">
+        {DOCTORS.map((doc) => (
+          <article class="dcard rv">
+            <button
+              class="dbtn"
+              type="button"
+              data-doctor-open={doc.id}
+              aria-haspopup="dialog"
+              aria-controls="doctor-modal"
+            >
+              <span class="av" aria-hidden="true">{doc.avatarText[locale]}</span>
+              <span class="doc-info">
+                <span class="doc-name">{doc.name[locale]}</span>
+                <span class="doc-spec">{doc.specialty[locale]}</span>
+              </span>
+              <svg class="doc-arrow dir-flip" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5d6d78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6"></path>
+              </svg>
+            </button>
+          </article>
+        ))}
+      </div>
+
+      <div class="note rv">
+        <div class="note-row">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="#2f7f87">
+            <path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"></path>
+          </svg>
+          <span>{COPY.doctors.noteCount[locale]}</span>
+          <span class="note-dot" aria-hidden="true">•</span>
+          <span>{COPY.doctors.noteHint[locale]}</span>
+        </div>
+        <button
+          class="ob ob2"
+          type="button"
+          data-cal-toggle
+          aria-expanded="false"
+          aria-controls="weekly-schedule"
+        >
+          <span data-cal-label>{COPY.doctors.showCal[locale]}</span>
+        </button>
+      </div>
+
+      <div id="weekly-schedule" class="collapse-wrap cal-collapse" data-cal-panel data-open="false" aria-hidden="true">
+        <div class="collapse-inner">
+          <div class="cal-wrap">
+            <table class="tb">
+              <thead>
+                <tr>
+                  <th>{COPY.doctors.doctorCol[locale]}</th>
+                  {CLINIC.daysShort.map((d) => (
+                    <th>{d[locale]}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {DOCTORS.map((doc) => (
+                  <tr>
+                    <td><b style="color: #10202f">{doc.name[locale]}</b></td>
+                    {CLINIC.daysShort.map((_, dayIndex) => {
+                      const active = doc.days.includes(dayIndex);
+                      return (
+                        <td dir="ltr" style={`color: ${active ? '#10202f' : '#9fb2bf'}`}>
+                          {active ? doc.hours : '—'}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <p class="sample-note">{COPY.doctors.sampleDisclaimer[locale]}</p>
+    </div>
+  </section>
+
+  <section id="pharmacy" class="sec" aria-labelledby="phh">
+    <div class="wrap ph2">
+      <div class="ph-left">
+        <span class="eh rv eh-ph">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="#9a6a45">
+            <path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"></path>
+          </svg>
+          {COPY.pharmacy.eyebrow[locale]}
+        </span>
+        <h2 id="phh" class="h2 sr ph-title">
+          {splitWords(COPY.pharmacy.heading[locale]).map((word) => (
+            <span class="w">{word}</span>
+          ))}
+        </h2>
+        <p class="lead rv ph-lead">{COPY.pharmacy.lead[locale]}</p>
+        <a class="bk rv" href={waPh} target="_blank" rel="noopener">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 5h16v11H9l-5 4z"></path>
+          </svg>
+          <span>{COPY.pharmacy.contactBtn[locale]}</span>
+        </a>
+        <span class="rv ph-meta">
+          <span class="ph-dot" aria-hidden="true"></span>
+          <span>
+            {COPY.pharmacy.phoneLabel[locale]}{' '}
+            <span dir="ltr">{CLINIC.phoneDisplay}</span>{' '}
+            <span style="font-size: 13px">{CLINIC.phoneNote[locale]}</span>
+          </span>
+          <span aria-hidden="true">•</span>
+          <span>{COPY.pharmacy.quickAdvice[locale]}</span>
+        </span>
+      </div>
+
+      <div>
+        <span class="rv ph-sub">{COPY.pharmacy.rightEyebrow[locale]}</span>
+        <h3 class="h2 sr ph-h3">
+          {splitWords(COPY.pharmacy.rightHeading[locale]).map((word) => (
+            <span class="w">{word}</span>
+          ))}
+        </h3>
+        <p class="lead rv">{COPY.pharmacy.rightLead[locale]}</p>
+
+        <div class="chips">
+          {PHARMACY_CHIPS.map((chip) => (
+            <span class={`chip rv ${chip.variant}`}>
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={chip.ink} stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d={chip.iconPath}></path>
+              </svg>
+              <span>{chip.label[locale]}</span>
+            </span>
+          ))}
+        </div>
+
+        <span class="rv ph-bottom">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="#9a6a45">
+            <path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"></path>
+          </svg>
+          <span>{COPY.pharmacy.bottomNote[locale]}</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section id="location" class="sec" aria-labelledby="loch">
+    <div class="wrap">
+      <span class="eh rv">{COPY.location.eyebrow[locale]}</span>
+      <h2 id="loch" class="h2 sr">
+        {splitWords(COPY.location.heading[locale]).map((word) => (
+          <span class="w">{word}</span>
+        ))}
+      </h2>
+      <p class="lead rv">{COPY.location.lead[locale]}</p>
+
+      <div class="loc">
+        <div class="map rv" aria-hidden="true">
+          <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">
+            <rect width="600" height="400" fill="#e7efee"></rect>
+            <path d="M-20 300C120 260 200 320 330 280S520 200 640 230" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round"></path>
+            <path d="M140 -20L220 420M420 -20L360 420M-20 120H640" fill="none" stroke="#ffffff" stroke-width="12"></path>
+            <path d="M-20 200C80 190 160 150 260 160S460 120 640 90" fill="none" stroke="#f7fbfa" stroke-width="8"></path>
+            <rect x="250" y="40" width="90" height="60" rx="10" fill="#d4e6e4"></rect>
+            <rect x="460" y="270" width="110" height="80" rx="12" fill="#d4e6e4"></rect>
+            <rect x="40" y="20" width="70" height="80" rx="10" fill="#dbe9e7"></rect>
+            <circle cx="300" cy="210" r="46" fill="#2f7f87" fill-opacity=".14"></circle>
+            <path d="M300 236s26-23 26-44a26 26 0 0 0-52 0c0 21 26 44 26 44z" fill="#bf4a26"></path>
+            <circle cx="300" cy="192" r="9" fill="#ffffff"></circle>
+          </svg>
+        </div>
+
+        <div class="tile rv loc-card">
+          <div class="loc-row">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
+              <path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path>
+              <circle cx="12" cy="10" r="2.6"></circle>
+            </svg>
+            <div>
+              <div class="loc-name">{CLINIC.address.name[locale]}</div>
+              <div class="loc-addr">{CLINIC.address.line[locale]}</div>
+            </div>
+          </div>
+
+          <div class="loc-row loc-row-center">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
+              <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path>
+            </svg>
+            <span class="loc-phone" dir="ltr">{CLINIC.phoneDisplay}</span>
+            <span class="loc-sample">{CLINIC.phoneNote[locale]}</span>
+          </div>
+
+          <table class="hrs">
+            <tbody>
+              {CLINIC.hours.map((row) => (
+                <tr>
+                  <td>{row.day[locale]}</td>
+                  <td dir="ltr">{row.time[locale]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          <div class="loc-actions">
+            <a class="bk" href={CLINIC.mapUrl} target="_blank" rel="noopener">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path>
+                <circle cx="12" cy="10" r="2.6"></circle>
+              </svg>
+              <span>{COPY.location.directionsBtn[locale]}</span>
+            </a>
+            <a class="ob ob2" href={waGen} target="_blank" rel="noopener">
+              {COPY.location.whatsappBtn[locale]}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="sec faq-sec" aria-labelledby="faqh">
+    <div class="wrap">
+      <div class="faq-head">
+        <span class="eh rv">{COPY.faq.eyebrow[locale]}</span>
+      </div>
+      <h2 id="faqh" class="h2 sr sr-center" style="text-align: center">
+        {splitWords(COPY.faq.heading[locale]).map((word) => (
+          <span class="w">{word}</span>
+        ))}
+      </h2>
+      <div class="faq">
+        {FAQ_ITEMS.map((item) => (
+          <details class="rv">
+            <summary>{item.question[locale]}</summary>
+            <div class="faq-body">
+              <div class="collapse-inner">
+                <p>{item.answer[locale]}</p>
+              </div>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span class="footer-brand-wrap">
+      <img class="footer-logo" src="/images/logo.png" alt="" width="24" height="24" decoding="async" />
+      <b class="footer-brand">{CLINIC.brandAr}</b>{' '}
+      <span dir="ltr">· {CLINIC.brandEn}</span>
+    </span>
+    <span>{COPY.footer.copyright[locale]}</span>
+  </div>
+</footer>
+
+<div id="doctor-modal" class="ov" hidden>
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgName" tabindex="-1">
+    <button class="xb" type="button" data-close aria-label={COPY.closeLabel[locale]}>
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M6 6l12 12M18 6L6 18"></path>
+      </svg>
+    </button>
+
+    <div class="dlg-head">
+      <span class="av av-lg" aria-hidden="true" data-doc-avatar></span>
+      <div>
+        <h3 id="dlgName" class="dlg-title" data-doc-name></h3>
+        <div class="doc-spec" data-doc-spec></div>
+      </div>
+    </div>
+
+    <p class="dlg-bio" data-doc-bio></p>
+
+    <dl class="kv">
+      <dt>{COPY.doctors.dialog.specialtyLabel[locale]}</dt>
+      <dd data-doc-spec-val></dd>
+      <dt>{COPY.doctors.dialog.hoursLabel[locale]}</dt>
+      <dd dir="ltr" style="text-align: start" data-doc-hours></dd>
+    </dl>
+
+    <div>
+      <div class="days-label">{COPY.doctors.dialog.daysLabel[locale]}</div>
+      <div class="days-list" data-doc-days></div>
+    </div>
+
+    <a class="bk dlg-cta" data-doc-wa href="#" target="_blank" rel="noopener">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"></path>
+      </svg>
+      <span>{COPY.doctors.dialog.bookBtn[locale]}</span>
+    </a>
+
+    <span class="dlg-note">{COPY.doctors.dialog.sampleNote[locale]}</span>
+  </div>
+</div>
+
+<div id="guide-modal" class="ov" hidden>
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="gdT" tabindex="-1">
+    <button class="xb" type="button" data-close aria-label={COPY.closeLabel[locale]}>
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M6 6l12 12M18 6L6 18"></path>
+      </svg>
+    </button>
+
+    <h3 id="gdT" class="dlg-title dlg-title-padded">{COPY.guide.heading[locale]}</h3>
+    <p class="dlg-sub">{COPY.guide.subtitle[locale]}</p>
+
+    <ol class="steps-list">
+      {BOOKING_STEPS.map((step) => (
+        <li class="step-item">
+          <span class="step-num" dir="ltr">{step.n}</span>
+          <span>
+            <span class="step-title">{step.title[locale]}</span>
+            <span class="step-sub">{step.sub[locale]}</span>
+          </span>
+        </li>
+      ))}
+    </ol>
+
+    <div class="wa-preview">
+      <b>{COPY.guide.readyLabel[locale]}</b>
+      {waText}
+    </div>
+
+    <a class="bk dlg-cta" href={waGen} target="_blank" rel="noopener" data-guide-wa>
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"></path>
+      </svg>
+      <span>{COPY.guide.openBtn[locale]}</span>
+    </a>
+  </div>
+</div>
+
+<script
+  id="clinic-runtime-data"
+  type="application/json"
+  set:html={JSON.stringify(runtimeData)}
+/>
