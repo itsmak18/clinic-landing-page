@@ -2,15 +2,13 @@
 ALWATEEN CLINIC (الوتين) - PATIENT LANDING PAGE
 Complete Project Guide, Architecture, Checklist & Evaluation
 Last updated: December 25, 2026
-Owner: Mo
 ========================================================================
 
 1. OVERVIEW
 ------------------------------------------------------------------------
 This is the public bilingual patient landing page for Alwateen Clinic
-(عيادة الوتين). It is a completely separate static website from the
-clinic management system (MediCore / Clinic-Hub) and has no backend,
-database, login, or patient data.
+(عيادة الوتين). It is a completely separate static website with no
+backend, database, login, or patient data.
 
 Patients use this page to:
 - See the clinic's imaging services (Ultrasound, MRI, X-ray)
@@ -218,7 +216,7 @@ Set up before/at launch:
 [ ] Choose and register domain in Cloudflare; set `site` in astro.config.mjs
 [ ] Add og:image preview picture so shared WhatsApp links show a card
 [ ] Check health-advertising and privacy regulations for the clinic's
-    country (not Turkey)
+    country
 [ ] Decide on a short privacy notice (WhatsApp messages carry patient
     details) and a "not for emergencies" line with the local emergency
     number

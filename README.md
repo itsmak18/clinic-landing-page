@@ -69,7 +69,7 @@ Edit [`src/data/clinic.ts`](src/data/clinic.ts) to replace placeholders:
 - No CT scan listed (not offered).
 - Arabic first (`/`), complete English version (`/en/`).
 - No invented reviews, ratings, certifications, or real-looking phone numbers.
-- No connection to the clinic management system (MediCore/Clinic-Hub) or patient data.
+- No connection to any clinic management system or patient data.
 - Full `prefers-reduced-motion` support and accessible dialogs (Escape close, focus return, focus trap).
 
 ## Open Launch Items
