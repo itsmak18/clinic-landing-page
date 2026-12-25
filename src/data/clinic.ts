@@ -49,8 +49,8 @@ export interface HeroCard {
 }
 
 export const CLINIC = {
-  brandAr: 'الوتين',
-  brandEn: 'ALWATEEN CLINIC',
+  brandAr: 'العيادة',
+  brandEn: 'YOUR CLINIC',
   // Replace with the clinic's real WhatsApp number (digits only, country code + number).
   whatsappNumber: '900000000000',
   phoneDisplay: '+90 000 000 0000',
@@ -59,7 +59,7 @@ export const CLINIC = {
     en: '(sample)',
   },
   address: {
-    name: { ar: 'عيادة الوتين', en: 'Alwateen Clinic' },
+    name: { ar: 'اسم العيادة', en: 'Your Clinic' },
     line: {
       ar: 'اسم الشارع، الحي، المدينة (عنوان تجريبي)',
       en: 'Street, district, city (sample address)',
@@ -67,7 +67,7 @@ export const CLINIC = {
   },
   mapUrl:
     'https://www.google.com/maps/search/?api=1&query=' +
-    encodeURIComponent('Alwateen Clinic'),
+    encodeURIComponent('Clinic'),
   copyrightYear: { ar: '٢٠٢٦', en: '2026' },
   hours: [
     {
@@ -109,8 +109,8 @@ export const HERO_CARDS: HeroCard[] = [
     href: '#devices',
     image: '/images/devices.jpg',
     imageAlt: {
-      ar: 'جهاز التصوير بالرنين المغناطيسي في عيادة الوتين',
-      en: 'MRI imaging device at Alwateen Clinic',
+      ar: 'جهاز التصوير بالرنين المغناطيسي في العيادة',
+      en: 'MRI imaging device at the clinic',
     },
     tag: { ar: 'سونار · رنين · أشعة', en: 'ULTRASOUND · MRI · X-RAY' },
     title: { ar: 'أجهزتنا', en: 'Our Devices' },
@@ -141,8 +141,8 @@ export const HERO_CARDS: HeroCard[] = [
     href: '#pharmacy',
     image: '/images/pharmacy.jpg',
     imageAlt: {
-      ar: 'صيدلية داخل عيادة الوتين',
-      en: 'On-site pharmacy at Alwateen Clinic',
+      ar: 'صيدلية داخل العيادة',
+      en: 'On-site pharmacy at the clinic',
     },
     tag: { ar: 'داخل العيادة', en: 'ON-SITE PHARMACY' },
     title: { ar: 'صيدلية العيادة', en: 'In-House Pharmacy' },
@@ -403,8 +403,8 @@ export const BOOKING_STEPS = [
 export const COPY = {
   meta: {
     title: {
-      ar: 'عيادة الوتين | فحوصات متقدمة ورعاية متكاملة',
-      en: 'Alwateen Clinic | Advanced Scans & Complete Care',
+      ar: 'العيادة | فحوصات متقدمة ورعاية متكاملة',
+      en: 'Your Clinic | Advanced Scans & Complete Care',
     },
     description: {
       ar: 'سونار ورنين مغناطيسي وأشعة، أطباء، وصيدلية داخل العيادة، كلها في مكان واحد.',
@@ -539,8 +539,8 @@ export const COPY = {
   },
   footer: {
     copyright: {
-      ar: '© ٢٠٢٦ عيادة الوتين',
-      en: '© 2026 Alwateen Clinic',
+      ar: '© ٢٠٢٦ اسم العيادة',
+      en: '© 2026 Your Clinic',
     },
   },
   guide: {
