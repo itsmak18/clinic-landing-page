@@ -9,6 +9,16 @@ Both languages compile to separate static HTML pages with `hreflang` links for s
 
 > See [`README.txt`](README.txt) for the full plain-text documentation, specs, launch checklist, and rating.
 
+## Screenshots
+
+| Arabic (RTL — Desktop) | English (LTR — Desktop) |
+| :---: | :---: |
+| ![Arabic desktop preview](docs/screenshots/arabic-desktop.png) | ![English desktop preview](docs/screenshots/english-desktop.png) |
+
+| Arabic (RTL — Mobile 390px) | Full Page Overview |
+| :---: | :---: |
+| <img src="docs/screenshots/arabic-mobile.png" alt="Arabic mobile preview" width="260" /> | <details><summary>Click to expand full page screenshot</summary><img src="docs/screenshots/arabic-full.png" alt="Full page Arabic preview" width="520" /></details> |
+
 ## Project Structure
 
 ```text
